@@ -1,0 +1,42 @@
+#include <iostream>
+using namespace std;
+
+class Employee {
+protected:
+    string name;
+    double salary;
+
+public:
+    Employee(string n, double s) {
+        name = n;
+        salary = s;
+    }
+
+    void showEmployee() {
+        cout << "Name: " << name << endl;
+        cout << "Salary: $" << salary << endl;
+    }
+};
+
+class Manager : public Employee {
+public:
+    Manager(string n, double s) : Employee(n, s) {}
+};
+
+class Developer : public Employee {
+public:
+    Developer(string n, double s) : Employee(n, s) {}
+};
+
+int main() {
+    Manager m("Ahmed", 80000);
+    Developer d("Sara", 60000);
+
+    cout << "Manager Details\n";
+    m.showEmployee();
+
+    cout << "\nDeveloper Details\n";
+    d.showEmployee();
+
+    return 0;
+}
